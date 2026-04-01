@@ -1,0 +1,41 @@
+lat : mylat : n_layers : 100
+lat : mylat : lattice_type : hexagonal
+lat : mylat : geometry : planar
+lat : mylat : gradients : 1
+lat : mylat : lowerbound : surface
+lat : mylat : upperbound : mirror
+
+mon : SURF : freedom : frozen
+mon : SURF: frozen_range : lowerbound
+
+mon : S : freedom : free
+mon : G : freedom : free
+mon : R : freedom : free
+mon : B : freedom : free
+
+mol : sol : composition : (S)1
+mol : sol : freedom : solvent
+
+mon : G : chi_S : 0
+mon : G : chi_SURF : -4
+mon : G : chi_R : 0.01
+mon : G : chi_B : 0.01
+
+mon : R : chi_S : 0
+mon : R : chi_SURF : 0
+mon : R : chi_B : 0.01
+
+mon : B : chi_S : 0.4
+mon : B : chi_SURF : 0
+
+mol : block : composition : (R)30(G)30
+mol : block : freedom : free
+mol : block : phibulk : 0.001
+
+mol : free : composition : (B)1000
+mol : free : freedom : free
+mol : free : phibulk : 0.05
+
+output : pro : append : false
+pro : mon : * : phi
+pro : mol : * : phi

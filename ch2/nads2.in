@@ -1,0 +1,34 @@
+lat : flat : n_layers : 50
+lat : flat : lattice_type : hexagonal
+lat : flat : geometry : flat
+lat : flat : gradients : 1
+lat : flat : lowerbound : surface
+lat : flat : upperbound : surface
+
+mon : SURF : freedom : frozen
+mon : SURF: frozen_range : lowerbound
+mon : SURF2 : freedom : frozen
+mon : SURF2 : frozen_range : upperbound
+
+mon : S : freedom : free
+mon : B : freedom : free
+
+mol : sol : composition : (S)1
+mol : sol : freedom : solvent
+
+mon : B : chi_S : 0.4
+mon : B : chi_SURF : 0
+mon : B : chi_SURF2 : 0
+
+mol : free : composition : (B)1000
+mol : free : freedom : free
+mol : free : phibulk : 0.05
+
+output : kal : append : false
+
+kal : lat : flat : n_layers
+kal : sys : NN : grand_potential
+
+var : lat-flat : scan : n_layers
+var : lat-flat : step : -1
+var : lat-flat : end_value : 3
